@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتابخانهٔ پرامپت — Artech Flow</title>
+  <link rel="stylesheet" href="prompts.css">
+</head>
+<body>
+  <main class="manager">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow" dir="ltr">ARTECH FLOW</p>
+        <h1>کتابخانهٔ پرامپت</h1>
+        <p class="subtitle">پرامپت‌ها و تنظیمات کتابخانه فقط در همین مرورگر ذخیره می‌شوند.</p>
+      </div>
+      <button id="new-prompt" class="button button-primary" type="button">＋ پرامپت جدید</button>
+    </header>
+
+    <section class="toolbar" aria-label="فیلتر پرامپت‌ها">
+      <label class="search-field">
+        <span>جست‌وجو</span>
+        <input id="search" type="search" placeholder="نام، متن، برچسب یا پوشه" autocomplete="off">
+      </label>
+      <label>
+        <span>پوشه</span>
+        <select id="folder-filter"></select>
+      </label>
+      <label class="favorite-filter">
+        <input id="favorites-only" type="checkbox">
+        <span>فقط علاقه‌مندی‌ها</span>
+      </label>
+      <label class="target-field">
+        <span>تب مقصد در Flow</span>
+        <select id="target-tab"></select>
+      </label>
+      <button id="refresh-tabs" class="button button-quiet" type="button">تازه‌سازی تب‌ها</button>
+    </section>
+
+    <section class="backup-tools" aria-label="پشتیبان کتابخانه">
+      <div class="backup-copy">
+        <strong>پشتیبان کتابخانه</strong>
+        <span>فایل JSON شامل متن همهٔ پرامپت‌های ذخیره‌شده است.</span>
+      </div>
+      <div class="backup-actions">
+        <button id="export-prompts" class="button button-quiet" type="button" disabled>خروجی JSON</button>
+        <button id="import-prompts" class="button button-quiet" type="button" disabled>وارد کردن JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <div class="list-head">
+      <strong id="result-count"></strong>
+      <span id="target-hint" class="muted"></span>
+    </div>
+
+    <section id="prompt-list" class="prompt-grid" aria-live="polite"></section>
+    <div id="empty-state" class="empty-state" hidden>
+      <strong>پرامپتی پیدا نشد</strong>
+      <span>جست‌وجو را پاک کن یا یک پرامپت تازه بساز.</span>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="prompt-dialog" class="dialog">
+    <form id="prompt-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">PROMPT</p>
+          <h2 id="dialog-title">پرامپت جدید</h2>
+        </div>
+        <button id="dialog-close" class="icon-button" type="button" aria-label="بستن">×</button>
+      </div>
+      <label>
+        <span>نام</span>
+        <input id="prompt-title" type="text" maxlength="100" required placeholder="مثلاً پرترهٔ سینمایی">
+      </label>
+      <div class="form-row">
+        <label>
+          <span>پوشه</span>
+          <input id="prompt-folder" type="text" maxlength="60" list="folder-options" placeholder="مثلاً پرتره">
+          <datalist id="folder-options"></datalist>
+        </label>
+        <label>
+          <span>برچسب‌ها</span>
+          <input id="prompt-tags" type="text" maxlength="200" placeholder="مثلاً عکس، سینمایی">
+        </label>
+      </div>
+      <label>
+        <span>متن پرامپت</span>
+        <textarea id="prompt-text" rows="9" maxlength="20000" required placeholder="متن فارسی یا انگلیسی پرامپت…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="button button-quiet" type="button">انصراف</button>
+        <button class="button button-primary" type="submit">ذخیره</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" class="dialog import-dialog">
+    <section>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">JSON BACKUP</p>
+          <h2>وارد کردن پرامپت‌ها</h2>
+        </div>
+        <button id="import-close" class="icon-button" type="button" aria-label="بستن">×</button>
+      </div>
+      <p id="import-description" class="import-description"></p>
+      <p class="import-note">ادغام، پرامپت‌های هم‌شناسه را به‌روزرسانی می‌کند و بقیه را نگه می‌دارد. جایگزینی، کل کتابخانهٔ فعلی را با فایل عوض می‌کند.</p>
+      <div class="dialog-actions">
+        <button id="import-cancel" class="button button-quiet" type="button">انصراف</button>
+        <button id="import-merge" class="button button-primary" type="button">ادغام</button>
+        <button id="import-replace" class="button button-danger" type="button">جایگزینی کامل</button>
+      </div>
+    </section>
+  </dialog>
+
+  <script type="module" src="prompts.js"></script>
+</body>
+</html>
