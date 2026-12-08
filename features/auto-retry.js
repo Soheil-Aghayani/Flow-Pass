@@ -1,4 +1,4 @@
-// Artech Flow — retry failed generations automatically.
+// Flow-Pass — retry failed generations automatically.
 // A failed generation is a <flow-error-tile>; when Flow allows a retry it has
 // a button with the "refresh" icon (Flow's own Retry). Cancelled generations
 // ("This generation was cancelled") are left alone. Each tile is retried at
@@ -41,14 +41,14 @@
         attempts.set(key, tries + 1);
         history.push(Date.now());
         button.click();
-        ArtechFlow.toast("ساخت ناموفق دوباره امتحان شد (" + (tries + 1).toLocaleString("fa-IR") + " از " + PER_TILE.toLocaleString("fa-IR") + ").");
+        FlowPass.toast("ساخت ناموفق دوباره امتحان شد (" + (tries + 1).toLocaleString("fa-IR") + " از " + PER_TILE.toLocaleString("fa-IR") + ").");
       }, DELAY_MS);
     }
   }
 
-  ArtechFlow.define("autoRetry", {
+  FlowPass.define("autoRetry", {
     start() {
-      unwatch = ArtechFlow.watch(check);
+      unwatch = FlowPass.watch(check);
     },
     stop() {
       unwatch?.();

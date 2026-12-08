@@ -1,4 +1,4 @@
-// Artech Flow — tell the user when generations finish while they are away.
+// Flow-Pass — tell the user when generations finish while they are away.
 // Flow shows an in-progress generation as <flow-pending-tile>; when one goes
 // away it has finished (or failed, which turns it into <flow-error-tile>).
 // Only counted while the tab is in the background, so scrolling the grid
@@ -39,7 +39,7 @@
     if (ok) parts.push(ok.toLocaleString("fa-IR") + " ساخت تمام شد");
     if (newFailures) parts.push(newFailures.toLocaleString("fa-IR") + " ساخت ناموفق بود");
     chrome.runtime.sendMessage({
-      type: "artech-notify",
+      type: "flowpass-notify",
       title: newFailures && !ok ? "ساخت در Google Flow ناموفق بود" : "ساخت در Google Flow آماده است",
       message: parts.join(" و ") + ".",
     });
@@ -83,11 +83,11 @@
     } catch {}
   }
 
-  ArtechFlow.define("notify", {
+  FlowPass.define("notify", {
     start() {
       pending = document.querySelectorAll(PENDING).length;
       failed = document.querySelectorAll(FAILED).length;
-      unwatch = ArtechFlow.watch(check);
+      unwatch = FlowPass.watch(check);
       document.addEventListener("visibilitychange", onBack);
       window.addEventListener("focus", onBack);
       document.addEventListener("pointerdown", unlock, { capture: true, once: true });

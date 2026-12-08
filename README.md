@@ -1,31 +1,64 @@
 # Flow-Pass
 
-A customized Microsoft Edge build of [Artech Flow Bypasser](https://github.com/artechcafe/artech-flow-bypasser), with prompt tools for Google Flow.
+**همراهِ Google Flow برای مدیریت پرامپت‌ها و ابزارهای کاربردی داخل صفحه**
 
-## Current release
+فارسی | [English](#english)
 
-**Edge v1.8.0** — [Download the ZIP](releases/v1.8.0/Flow-Pass-Edge-v1.8.0.zip) · [Release notes](releases/v1.8.0/RELEASE_NOTES.md) · [SHA-256](releases/v1.8.0/SHA256SUMS.txt)
+Flow-Pass یک افزونهٔ چندمرورگری برای Google Flow است. پرامپت‌ها را در کتابخانهٔ محلی ذخیره و مرتب کنید، پیش از ترجمه متن را بازبینی کنید و ابزارهای تکمیلی را از نوار Flow در دسترس داشته باشید.
 
-### Install in Edge
+## دریافت نسخهٔ 1.9.0
 
-1. Download and extract the ZIP to a folder you will keep.
-2. Open edge://extensions and enable **Developer mode**.
-3. Select **Load unpacked** and choose the extracted folder containing manifest.json.
-4. Open or refresh Google Flow.
+[Chrome](releases/v1.9.0/Flow-Pass-Chrome-v1.9.0.zip) · [Edge](releases/v1.9.0/Flow-Pass-Edge-v1.9.0.zip) · [Firefox](releases/v1.9.0/Flow-Pass-Firefox-v1.9.0.zip) · [بستهٔ آماده‌سازی Safari](releases/v1.9.0/Flow-Pass-Safari-Packager-v1.9.0.zip)
 
-## Included tools
+[یادداشت‌های انتشار](releases/v1.9.0/RELEASE_NOTES.md) · [SHA-256](releases/v1.9.0/SHA256SUMS.txt)
 
-- Prompt library to save, organize, search, favorite, edit, and insert prompts.
-- JSON export and import for prompt backups, with merge or replace options.
-- Translation preview before changing the Flow prompt. On-device translation is used when available; Google Translate is contacted only after explicit consent.
-- Existing Flow helpers such as reference swapping and preview, Persian right-to-left prompts, negative prompts, generation notifications, and optional retry.
+## امکانات
 
-## Build from source
+- ذخیره، جست‌وجو، پوشه‌بندی، برچسب‌گذاری و علاقه‌مندکردن پرامپت‌ها
+- خروجی و بازیابی JSON با حالت ادغام یا جایگزینی؛ فایل‌های پشتیبان نسخه‌های قبلی هم قابل واردکردن‌اند
+- پیش‌نمایش ترجمهٔ فارسی به انگلیسی؛ در صورت نیاز، متن فقط پس از تأیید کاربر به Google Translate فرستاده می‌شود
+- ابزارهای راست‌چین، پرامپت منفی، مدیریت و پیش‌نمایش تصویر مرجع، اعلان پایان ساخت و تلاش دوبارهٔ اختیاری
+- روشن و خاموش‌کردن ابزارها از پنجرهٔ افزونه
 
-On Windows, run .\build-edge.ps1 in PowerShell. It creates a versioned ZIP under releases/v<version>/. The version comes from manifest.json.
+## مرورگرهای پشتیبانی‌شده
 
-This repository currently publishes the Edge package only. Chrome and Firefox builds can be added when requested.
+- **Chrome و مرورگرهای مبتنی بر Chromium:** از بستهٔ Chrome استفاده کنید. Edge بستهٔ جداگانه دارد تا شناسهٔ نصب‌های قبلی Edge حفظ شود. Brave، Opera و Vivaldi باید اجازهٔ بارگذاری افزونهٔ محلی را بدهند.
+- **Firefox دسکتاپ:** نسخهٔ 140 یا جدیدتر. **Firefox اندروید:** نسخهٔ 142 یا جدیدتر.
+- **Safari:** نسخهٔ 17 یا جدیدتر. فایل Safari یک بستهٔ منبع برای ابزار Apple است و مستقیماً در Safari نصب نمی‌شود؛ برای توزیع عادی باید اپلیکیشن میزبان Safari ساخته و امضا شود.
 
-## Attribution and notes
+## نصب محلی
 
-The original project is by [artech.cafe](https://artech.cafe); upstream source: [artech-flow-bypasser](https://github.com/artechcafe/artech-flow-bypasser). The extension does not change your IP address. Google may still enforce region availability, and bypassing its region check may conflict with Google’s terms.
+بستهٔ مرورگر را از حالت فشرده خارج کنید و راهنمای `README.md` همان بسته را دنبال کنید. برای نصب عادی و به‌روزرسانی خودکار، افزونه باید در فروشگاه مربوط به هر مرورگر منتشر و تأیید شود. پیوندهای فروشگاهی هنوز در این نسخه ثبت نشده‌اند.
+
+## حریم خصوصی
+
+کتابخانهٔ پرامپت و تنظیمات در فضای ذخیره‌سازی افزونه و روی همان مرورگر می‌ماند. ترجمهٔ محلی در اولویت است؛ اگر در دسترس نباشد، متن انتخاب‌شده فقط پس از تأیید داخل افزونه به Google Translate ارسال می‌شود. در Firefox، اجازهٔ اختیاری محتوای وب نیز لازم است. افزونه حساب کاربری یا ابزار تحلیل‌گر ندارد.
+
+افزونه IP را تغییر نمی‌دهد و دسترسی منطقه‌ای را تضمین نمی‌کند. محدودیت‌های Google Flow و شرایط استفادهٔ Google همچنان برقرارند.
+
+## ساخت بسته‌ها از سورس
+
+در Windows PowerShell، از پوشهٔ اصلی مخزن اجرا کنید:
+
+```powershell
+.\build.ps1 -Browser All
+```
+
+برای ساخت یک هدف مشخص، مثلاً `-Browser Firefox` را به‌کار ببرید. خروجی نسخه‌بندی‌شده، یادداشت انتشار و checksumها در `releases/v<version>/` ساخته می‌شوند. نسخه از `manifest.json` خوانده می‌شود.
+
+## English
+
+Flow-Pass is a cross-browser companion for Google Flow. It keeps a local prompt library, provides translation previews, and adds focused tools to the Flow page.
+
+### Features
+
+- Save, search, folder, tag, favorite, edit, and reuse prompts.
+- Export and restore JSON backups with merge or replace; older backup files remain importable.
+- Review Persian-to-English translations before applying them. Text is sent to Google Translate only after explicit consent when local translation is unavailable.
+- Use RTL prompt support, negative prompts, reference-image helpers, completion notifications, and optional retries.
+
+### Browser packages
+
+Packages are provided for Chrome, Edge, Firefox, and Apple's Safari Web Extension Packager. Firefox desktop 140+ and Android 142+ are supported. Safari's ZIP is source for Apple's packager, not a directly installable extension; the resulting containing app must be built and signed for normal distribution. See the package README for installation details.
+
+Store listings have not been submitted. Prompt data stays in browser storage; only text explicitly sent for online translation is shared with Google Translate. The extension does not change your IP address or guarantee access to Google Flow.

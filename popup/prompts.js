@@ -5,7 +5,8 @@ const state = { prompts: [], targetTabs: [], editingId: null };
 const promptDialog = $("prompt-dialog");
 const importDialog = $("import-dialog");
 const promptForm = $("prompt-form");
-const BACKUP_FORMAT = "artech-flow-prompt-library";
+const BACKUP_FORMAT = "flow-pass-prompt-library";
+const LEGACY_BACKUP_FORMAT = "artech-flow-prompt-library";
 const BACKUP_VERSION = 1;
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 const MAX_LIBRARY_BYTES = 4 * 1024 * 1024;
@@ -60,14 +61,19 @@ function exportBackup() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "artech-flow-prompts-" + new Date().toISOString().slice(0, 10) + ".json";
+  link.download = "flow-pass-prompts-" + new Date().toISOString().slice(0, 10) + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   showStatus(state.prompts.length.toLocaleString("fa-IR") + " پرامپت خروجی گرفته شد.");
 }
 
 function decodeBackup(data) {
-  if (!data || data.format !== BACKUP_FORMAT || data.version !== BACKUP_VERSION || !Array.isArray(data.prompts)) {
+  if (
+    !data ||
+    ![BACKUP_FORMAT, LEGACY_BACKUP_FORMAT].includes(data.format) ||
+    data.version !== BACKUP_VERSION ||
+    !Array.isArray(data.prompts)
+  ) {
     throw new Error("ساختار یا نسخهٔ فایل پشتیبان معتبر نیست.");
   }
   if (data.prompts.length > MAX_PROMPTS) throw new Error("تعداد پرامپت‌های فایل بیش از حد مجاز است.");
@@ -295,7 +301,7 @@ async function insertPrompt(prompt, mode) {
   if (mode === "replace" && !confirm("متن فعلی پرامپت با «" + prompt.title + "» جایگزین شود؟")) return;
   try {
     const result = await chrome.tabs.sendMessage(tabId, {
-      type: "artech-insert-prompt",
+      type: "flowpass-insert-prompt",
       mode,
       text: prompt.text,
     });

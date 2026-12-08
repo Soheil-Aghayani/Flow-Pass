@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "Artech Flow Bypasser",
-  "short_name": "Artech Flow",
-  "version": "1.8.0",
+  "name": "Flow-Pass",
+  "short_name": "Flow-Pass",
+  "version": "1.9.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAprIbQI7pBgg7rji+WU9QLq/gMx+1xODbChxZSUEjTHILKmaMh93REhPiBa8aU31fAonwzBRNDB0B8rVn7o7kXiIalga4yNPIBs1gaYSumVH9vRzsmU2ChY3ejkzqHY56tl73+4OmDC5+fXIa2wQlmu+nFcfy/qnKzSmh8ICNERz3toX+HfDxPUZ+vNzSVReIjYpVKwoPKmdZWv0zYvh4/lIIJEJ1BKZHSO2V7cVJKLJr7ywkUfuHm6UOQVw1P6/z9os/Mga7Dg9LsZSh8kmQ0ffB0iGAG0yLbdAxly7Z+JzrjCy6Zr0ZrYi4DSp+Zo/bOPdVwDth6hfR83eTqSO+1wIDAQAB",
   "minimum_chrome_version": "111",
-  "description": "رفع خطای «کشور شما پشتیبانی نمی‌شود» در Google Flow، به‌همراه ابزارهای اضافه برای پرامپت‌نویسی و کار با Flow.",
-  "author": "artech.cafe",
-  "homepage_url": "https://artech.cafe",
+  "description": "ابزارهای Google Flow برای رفع خطای منطقه و مدیریت، ترجمه و ذخیرهٔ پرامپت‌ها.",
+  "author": "Soheil Aghayani",
+  "homepage_url": "https://github.com/Soheil-Aghayani/Flow-Pass",
   "permissions": ["scripting", "storage", "notifications"],
-  "host_permissions": ["https://flow.google.com/*", "https://translate.googleapis.com/*"],
+  "host_permissions": [
+    "https://flow.google.com/*",
+    "https://translate.googleapis.com/*",
+    "https://raw.githubusercontent.com/Soheil-Aghayani/Flow-Pass/*"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -33,7 +37,7 @@
     }
   ],
   "action": {
-    "default_title": "Artech Flow Bypasser",
+    "default_title": "Flow-Pass",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

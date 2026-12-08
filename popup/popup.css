@@ -228,6 +228,25 @@ body { width: 340px; }
   background: var(--red);
 }
 
+.optional-consent {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.optional-consent p {
+  margin: 0 0 9px;
+  color: #cfcfd6;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.optional-consent .consent-status:empty { display: none; }
+.optional-consent .consent-status { margin: 8px 0 0; color: var(--green); }
+.optional-consent button:disabled { cursor: default; opacity: 0.75; }
+
 
 /* ---------- main card ---------- */
 

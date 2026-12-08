@@ -1,4 +1,4 @@
-// Artech Flow — right-to-left Persian prompts.
+// Flow-Pass — right-to-left Persian prompts.
 //
 // Flow forces its prompt box to LTR, so a Persian prompt is left-aligned and
 // mixed Persian/English runs (e.g. "نمای 35mm سینمایی.") come out scrambled.
@@ -8,9 +8,9 @@
 (() => {
   "use strict";
 
-  const CLASS = "artech-rtl";
+  const CLASS = "flowpass-rtl";
 
-  ArtechFlow.define("rtlPrompt", {
+  FlowPass.define("rtlPrompt", {
     start() {
       document.documentElement.classList.add(CLASS);
     },

@@ -1,4 +1,4 @@
-// Artech Flow Bypasser — runs in Flow's own page world at document_start.
+// Flow-Pass Bypasser — runs in Flow's own page world at document_start.
 //
 // Flow asks its backend (Google's batchexecute RPC endpoint) whether the
 // visitor's region is allowed. The answers come back as "wrb.fr" envelopes
@@ -8,7 +8,7 @@
 (() => {
   "use strict";
 
-  const STATE_KEY = "__artechFlow";
+  const STATE_KEY = "__flowPass";
   if (window[STATE_KEY]) return;
 
   const ENDPOINT = "/_/AiSandboxAngularFrontend/data/batchexecute";
@@ -134,7 +134,7 @@
     if (!hits) return body;
     state.patched += hits;
     state.lastPatchAt = Date.now();
-    console.info("[Artech Flow] region check patched (" + hits + ")");
+    console.info("[Flow-Pass] region check patched (" + hits + ")");
     return lines.join("\n");
   }
 
@@ -143,7 +143,7 @@
       return rewriteBody(body);
     } catch (err) {
       state.errors++;
-      console.warn("[Artech Flow] rewrite skipped:", err);
+      console.warn("[Flow-Pass] rewrite skipped:", err);
       return body;
     }
   }

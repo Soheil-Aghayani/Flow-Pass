@@ -46,7 +46,7 @@ async function probe(tabId) {
       target: { tabId },
       world: "MAIN",
       func: () => {
-        const s = window.__artechFlow;
+        const s = window.__flowPass;
         return s ? { patched: s.patched } : null;
       },
     });
@@ -249,6 +249,45 @@ async function showUpdate() {
 showUpdate().catch(() => {});
 
 ui.version.textContent = "v" + chrome.runtime.getManifest().version;
+
+async function initFirefoxTranslationConsent() {
+  const section = $("firefox-translation-consent");
+  const request = $("firefox-translation-consent-request");
+  const status = $("firefox-translation-consent-status");
+  if (!chrome.permissions?.getAll || !chrome.permissions?.request) return;
+
+  try {
+    const current = await chrome.permissions.getAll();
+    if (!Object.prototype.hasOwnProperty.call(current, "data_collection")) return;
+    section.hidden = false;
+
+    const updateStatus = (granted) => {
+      request.disabled = granted;
+      request.textContent = granted ? "اجازهٔ ترجمهٔ آنلاین فعال است" : "اجازهٔ ترجمهٔ آنلاین در Firefox";
+      status.textContent = granted ? "پیش از هر بار ارسال، تأیید داخل صفحه همچنان لازم است." : "";
+    };
+    updateStatus(current.data_collection.includes("websiteContent"));
+
+    request.addEventListener("click", async () => {
+      request.disabled = true;
+      status.textContent = "";
+      try {
+        const granted = await chrome.permissions.request({
+          data_collection: ["websiteContent"],
+        });
+        updateStatus(granted);
+        if (!granted) status.textContent = "اجازه داده نشد؛ ترجمهٔ آنلاین تا زمان فعال‌کردن این اجازه کار نمی‌کند.";
+      } catch (err) {
+        request.disabled = false;
+        status.textContent = "گرفتن اجازه انجام نشد: " + err.message;
+      }
+    });
+  } catch {
+    // Browsers without Firefox's data-consent API keep the existing per-send consent.
+  }
+}
+
+initFirefoxTranslationConsent();
 
 refresh()
   .catch((err) => {

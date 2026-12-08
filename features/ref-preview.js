@@ -1,4 +1,4 @@
-// Artech Flow — hovering a tagged reference shows its image.
+// Flow-Pass — hovering a tagged reference shows its image.
 // A chip only carries the asset id (data-mention-id); Flow's own image URLs
 // contain that id (ingredient bar, grid thumbnails), so the preview reuses one
 // of those already-signed URLs instead of fetching anything.
@@ -21,7 +21,7 @@
     const src = id && findImage(id);
     if (!src) return hide();
     if (!card) {
-      card = ArtechFlow.h("div.artech-preview", {}, [ArtechFlow.h("img", { alt: "" })]);
+      card = FlowPass.h("div.flowpass-preview", {}, [FlowPass.h("img", { alt: "" })]);
       document.body.append(card);
     }
     card.firstChild.src = src;
@@ -42,7 +42,7 @@
     chip ? show(chip) : hide();
   }
 
-  ArtechFlow.define("refPreview", {
+  FlowPass.define("refPreview", {
     start() {
       document.addEventListener("mouseover", onOver, true);
       document.addEventListener("mousedown", hide, true);

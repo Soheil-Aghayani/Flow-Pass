@@ -1,7 +1,7 @@
-// Artech Flow — a row of small buttons inside Flow's prompt box, between the
+// Flow-Pass — a row of small buttons inside Flow's prompt box, between the
 // "Agent" chip and the model settings. Tools add/remove their own button:
-//   ArtechFlow.toolbar.add({ id, order, icon, title, onClick(button) })
-//   ArtechFlow.toolbar.remove(id)
+//   FlowPass.toolbar.add({ id, order, icon, title, onClick(button) })
+//   FlowPass.toolbar.remove(id)
 (() => {
   "use strict";
 
@@ -14,7 +14,7 @@
       ...[...items.values()]
         .sort((a, b) => a.order - b.order)
         .map((item) => {
-          const btn = ArtechFlow.h("button.artech-bar-btn", {
+          const btn = FlowPass.h("button.flowpass-bar-btn", {
             type: "button",
             title: item.title,
             "aria-label": item.title,
@@ -38,20 +38,20 @@
 
   function sync() {
     if (items.size && !bar) {
-      bar = ArtechFlow.h("div.artech-bar");
-      unwatch = ArtechFlow.watch(mount);
+      bar = FlowPass.h("div.flowpass-bar");
+      unwatch = FlowPass.watch(mount);
     }
     if (!items.size && bar) {
       unwatch();
       bar.remove();
       bar = null;
-      ArtechFlow.closePopover();
+      FlowPass.closePopover();
       return;
     }
     if (bar) render();
   }
 
-  ArtechFlow.toolbar = {
+  FlowPass.toolbar = {
     add(item) {
       items.set(item.id, item);
       sync();
@@ -77,7 +77,7 @@
     return root;
   };
 
-  ArtechFlow.icons = {
+  FlowPass.icons = {
     translate: svg([["path", { d: "M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-3 7-6 8" }], ["path", { d: "M13 21l4-9 4 9M14.5 18h5" }]]),
     negative: svg([["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M5.6 5.6l12.8 12.8" }]]),
   };

@@ -1,4 +1,4 @@
-// Artech Flow — click a tagged reference in the prompt box to swap it.
+// Flow-Pass — click a tagged reference in the prompt box to swap it.
 //
 // Flow's prompt box is a ProseMirror editor. A tagged reference is a
 // non-editable span.mention-chip whose data-mention-id is the asset id, and
@@ -68,7 +68,7 @@
   function showRing(chip, label, pending) {
     if (!ring) {
       ring = document.createElement("div");
-      ring.className = "artech-chip-ring";
+      ring.className = "flowpass-chip-ring";
       document.body.append(ring);
     }
     const r = chip.getBoundingClientRect();
@@ -113,7 +113,7 @@
     caretAfter(chip, editor);
     if (!document.execCommand("insertText", false, "@")) {
       swap = null;
-      ArtechFlow.toast("باز کردن انتخابگر رفرنس ممکن نشد.");
+      FlowPass.toast("باز کردن انتخابگر رفرنس ممکن نشد.");
       return;
     }
 
@@ -154,7 +154,7 @@
       if (added?.isConnected) caretAfter(added, s.editor);
       dropUnusedIngredient(s.editor, s.id);
     } else {
-      ArtechFlow.toast("رفرنس جدید اضافه شد؛ رفرنس قبلی را دستی پاک کنید.");
+      FlowPass.toast("رفرنس جدید اضافه شد؛ رفرنس قبلی را دستی پاک کنید.");
     }
     finish(true);
   }
@@ -210,7 +210,7 @@
     chip ? showRing(chip, "کلیک برای تعویض", false) : hideRing();
   }
 
-  ArtechFlow.define("refSwap", {
+  FlowPass.define("refSwap", {
     start() {
       document.addEventListener("mousedown", onMouseDown, true);
       document.addEventListener("click", onClick, true);

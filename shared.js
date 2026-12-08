@@ -6,7 +6,7 @@ export const FLOW_URL = FLOW_ORIGIN + "/";
 export const BLOCKED_PATH = "/unsupported-country";
 
 const PATCH_SCRIPT = {
-  id: "artech-flow-patch",
+  id: "flowpass-flow-patch",
   matches: [FLOW_ORIGIN + "/*"],
   js: ["inject/patch.js"],
   runAt: "document_start",
@@ -14,6 +14,7 @@ const PATCH_SCRIPT = {
   allFrames: false,
   persistAcrossSessions: true,
 };
+const LEGACY_PATCH_SCRIPT_IDS = ["artech-flow-patch"];
 
 export async function isEnabled() {
   const { enabled = true } = await chrome.storage.local.get("enabled");
@@ -30,6 +31,10 @@ let queue = Promise.resolve();
 
 export function applyRegistration(on) {
   queue = queue.catch(() => {}).then(async () => {
+    const legacy = await chrome.scripting.getRegisteredContentScripts({ ids: LEGACY_PATCH_SCRIPT_IDS });
+    if (legacy.length) {
+      await chrome.scripting.unregisterContentScripts({ ids: legacy.map((script) => script.id) });
+    }
     const registered = await isRegistered();
     if (on && !registered) await chrome.scripting.registerContentScripts([PATCH_SCRIPT]);
     if (!on && registered) await chrome.scripting.unregisterContentScripts({ ids: [PATCH_SCRIPT.id] });
@@ -64,11 +69,11 @@ export async function setTool(name, on) {
 }
 
 // Update check: the published manifest on GitHub says which version is the
-// latest. raw.githubusercontent.com allows cross-origin reads, so no extra
-// permission is needed. Results are cached for a few hours.
-export const REPO_URL = "https://github.com/artechcafe/artech-flow-bypasser";
-export const DOWNLOAD_URL = REPO_URL + "/archive/refs/heads/main.zip";
-const LATEST_MANIFEST = "https://raw.githubusercontent.com/artechcafe/artech-flow-bypasser/main/manifest.json";
+// latest. Chrome and Edge builds declare a narrowly scoped raw GitHub host
+// permission; Firefox and Safari use their stores for extension updates.
+export const REPO_URL = "https://github.com/Soheil-Aghayani/Flow-Pass";
+export const DOWNLOAD_URL = REPO_URL + "/releases/latest";
+const LATEST_MANIFEST = "https://raw.githubusercontent.com/Soheil-Aghayani/Flow-Pass/main/manifest.json";
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 
 function newer(a, b) {
@@ -83,7 +88,10 @@ function newer(a, b) {
 
 // Returns the newer version number, or null when this copy is up to date.
 export async function checkForUpdate({ force = false } = {}) {
-  const current = chrome.runtime.getManifest().version;
+  const manifest = chrome.runtime.getManifest();
+  if (manifest.browser_specific_settings?.safari || manifest.browser_specific_settings?.gecko) return null;
+
+  const current = manifest.version;
   const { update } = await chrome.storage.local.get("update");
   let latest = update?.latest;
   if (force || !update || Date.now() - update.checkedAt > CHECK_EVERY_MS) {
@@ -98,7 +106,9 @@ export async function checkForUpdate({ force = false } = {}) {
     }
   }
   const available = latest && newer(latest, current) ? latest : null;
-  await chrome.action.setBadgeText({ text: available ? "NEW" : "" });
-  if (available) await chrome.action.setBadgeBackgroundColor({ color: "#c95e62" });
+  if (chrome.action?.setBadgeText) await chrome.action.setBadgeText({ text: available ? "NEW" : "" });
+  if (available && chrome.action?.setBadgeBackgroundColor) {
+    await chrome.action.setBadgeBackgroundColor({ color: "#c95e62" });
+  }
   return available;
 }

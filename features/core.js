@@ -1,4 +1,4 @@
-// Artech Flow — small runtime for the in-page tools (isolated content-script world).
+// Flow-Pass — small runtime for the in-page tools (isolated content-script world).
 // Each tool registers itself with define(name, { start, stop }); the popup's
 // switches live in chrome.storage and are applied live, without a reload.
 (() => {
@@ -29,7 +29,7 @@
         on ? tool.start() : tool.stop();
         on ? running.add(name) : running.delete(name);
       } catch (err) {
-        console.warn("[Artech Flow] tool '" + name + "' failed:", err);
+        console.warn("[Flow-Pass] tool '" + name + "' failed:", err);
       }
     }
   }
@@ -42,7 +42,7 @@
   function toast(text, ms = 2600) {
     if (!toastEl) {
       toastEl = document.createElement("div");
-      toastEl.className = "artech-toast";
+      toastEl.className = "flowpass-toast";
       toastEl.setAttribute("role", "status");
       document.body.append(toastEl);
     }
@@ -64,7 +64,7 @@
       try {
         fn();
       } catch (err) {
-        console.warn("[Artech Flow] watcher failed:", err);
+        console.warn("[Flow-Pass] watcher failed:", err);
       }
     }
   }
@@ -176,7 +176,7 @@
     if (same) return null;
 
     const el = document.createElement("div");
-    el.className = "artech-pop";
+    el.className = "flowpass-pop";
     el.dir = "rtl";
     // Keep the prompt box focused while clicking chips in the panel.
     el.addEventListener("mousedown", (e) => {
@@ -224,7 +224,7 @@
     return el;
   }
 
-  self.ArtechFlow = {
+  self.FlowPass = {
     define(name, tool) {
       tools.set(name, tool);
       if (saved) apply(saved); // defined after startup: start it right away
@@ -241,7 +241,7 @@
   };
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
-    if (sender.id !== chrome.runtime.id || message?.type !== "artech-insert-prompt") return;
+    if (sender.id !== chrome.runtime.id || message?.type !== "flowpass-insert-prompt") return;
     reply({ ok: insertPrompt(message.text, message.mode) });
   });
 
