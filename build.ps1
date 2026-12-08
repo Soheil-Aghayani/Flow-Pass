@@ -235,16 +235,29 @@ foreach ($target in $targets) {
   Write-Output "$target package: $zipPath"
 }
 
+$changelogPath = Join-Path $root "CHANGELOG.md"
+$changelogLines = [System.IO.File]::ReadAllLines($changelogPath)
+$sectionStart = -1
+for ($index = 0; $index -lt $changelogLines.Length; $index++) {
+  if ($changelogLines[$index] -match '^## ') {
+    $sectionStart = $index
+    break
+  }
+}
+if ($sectionStart -lt 0) { throw "CHANGELOG.md has no release section." }
+$expectedHeading = '^## ' + [regex]::Escape($version) + '(?:\s|$)'
+if ($changelogLines[$sectionStart] -notmatch $expectedHeading) {
+  throw "The first CHANGELOG.md section must match manifest version $version."
+}
+$sectionLines = [System.Collections.Generic.List[string]]::new()
+for ($index = $sectionStart; $index -lt $changelogLines.Length; $index++) {
+  if ($index -gt $sectionStart -and $changelogLines[$index] -match '^## ') { break }
+  $sectionLines.Add($changelogLines[$index])
+}
 $releaseNotes = @(
   "# Flow-Pass v$version",
-  "",
-  "Cross-browser packages are ready for Chrome, Edge, Firefox, and Apple's Safari Web Extension Packager.",
-  "",
-  "- Rebranded the extension as Flow-Pass and added a matching Solar transfer icon across browser packages.",
-  "- Chrome package also supports compatible desktop Chromium browsers such as Brave, Opera, and Vivaldi.",
-  "- Firefox uses its own Manifest V3 background configuration and its built-in optional consent for online translation.",
-  "- Safari's ZIP is for Apple's Web Extension Packager; Safari users install the resulting containing app.",
-  "- The Edge package preserves the existing extension identity for v1.8.0 users.",
+  ""
+) + $sectionLines.ToArray() + @(
   "",
   "See each package's README for installation and store-distribution steps."
 )

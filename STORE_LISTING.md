@@ -12,15 +12,15 @@ Flow-Pass
 
 ## Short description — English
 
-A cross-browser Google Flow companion for organizing prompts, reviewing translations, and using focused in-page tools.
+A cross-browser Google Flow companion for prompt templates, library management, translation previews, and in-page tools.
 
 ## Short description — فارسی
 
-افزونهٔ Google Flow برای مدیریت پرامپت‌ها، پیش‌نمایش ترجمه و دسترسی به ابزارهای تکمیلی داخل صفحه.
+افزونهٔ Google Flow برای ساخت قالب پرامپت، مدیریت کتابخانه، پیش‌نمایش ترجمه و ابزارهای داخل صفحه.
 
 ## Full description — English
 
-Flow-Pass adds a practical prompt toolkit to Google Flow. Save and organize prompts in a personal library, search by title or content, add folders and tags, mark favorites, and insert a prompt into Flow when you need it. Export a JSON backup or restore one by merging or replacing the current library.
+Flow-Pass adds a practical prompt toolkit to Google Flow. Save and organize prompts in a personal library, search by title or content, add folders and tags, mark favorites, and insert a prompt into Flow when you need it. Create reusable templates with `{{subject}}`-style variables, fill them in, and review the result before insertion. Export a JSON backup or restore one by merging or replacing the current library.
 
 Review translation previews before applying them. Flow-Pass prefers on-device translation where available. If it is unavailable, the selected Persian text is sent to Google Translate only after you confirm the request. Firefox also asks for its optional website-content permission.
 
@@ -30,7 +30,7 @@ Flow-Pass does not change your IP address and cannot guarantee access to Google 
 
 ## Full description — فارسی
 
-Flow-Pass ابزارهای تکمیلی را به Google Flow اضافه می‌کند. پرامپت‌ها را در کتابخانهٔ شخصی ذخیره، جست‌وجو و دسته‌بندی کنید؛ برایشان پوشه و برچسب بگذارید، موارد دلخواه را علامت بزنید و هنگام نیاز به Flow بفرستید. از کتابخانه خروجی JSON بگیرید یا نسخهٔ پشتیبان را با ادغام یا جایگزینی بازیابی کنید.
+Flow-Pass ابزارهای تکمیلی را به Google Flow اضافه می‌کند. پرامپت‌ها را در کتابخانهٔ شخصی ذخیره، جست‌وجو و دسته‌بندی کنید؛ برایشان پوشه و برچسب بگذارید، موارد دلخواه را علامت بزنید و هنگام نیاز به Flow بفرستید. قالب‌هایی با متغیرهایی مثل `{{subject}}` بسازید، مقدارها را وارد کنید و پیش‌نمایش نهایی را قبل از درج ببینید. از کتابخانه خروجی JSON بگیرید یا نسخهٔ پشتیبان را با ادغام یا جایگزینی بازیابی کنید.
 
 پیش از اعمال ترجمه، متن و نتیجه را بازبینی کنید. Flow-Pass در صورت امکان از ترجمهٔ محلی استفاده می‌کند. اگر این قابلیت در دسترس نباشد، متن فارسی انتخاب‌شده فقط پس از تأیید شما به Google Translate فرستاده می‌شود. Firefox برای این کار اجازهٔ اختیاری محتوای وب را هم درخواست می‌کند.
 

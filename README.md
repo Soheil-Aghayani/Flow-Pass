@@ -6,15 +6,16 @@
 
 Flow-Pass یک افزونهٔ چندمرورگری برای Google Flow است. پرامپت‌ها را در کتابخانهٔ محلی ذخیره و مرتب کنید، پیش از ترجمه متن را بازبینی کنید و ابزارهای تکمیلی را از نوار Flow در دسترس داشته باشید.
 
-## دریافت نسخهٔ 1.9.0
+## دریافت نسخهٔ 1.10.0
 
-[Chrome](releases/v1.9.0/Flow-Pass-Chrome-v1.9.0.zip) · [Edge](releases/v1.9.0/Flow-Pass-Edge-v1.9.0.zip) · [Firefox](releases/v1.9.0/Flow-Pass-Firefox-v1.9.0.zip) · [بستهٔ آماده‌سازی Safari](releases/v1.9.0/Flow-Pass-Safari-Packager-v1.9.0.zip)
+[Chrome](releases/v1.10.0/Flow-Pass-Chrome-v1.10.0.zip) · [Edge](releases/v1.10.0/Flow-Pass-Edge-v1.10.0.zip) · [Firefox](releases/v1.10.0/Flow-Pass-Firefox-v1.10.0.zip) · [بستهٔ آماده‌سازی Safari](releases/v1.10.0/Flow-Pass-Safari-Packager-v1.10.0.zip)
 
-[یادداشت‌های انتشار](releases/v1.9.0/RELEASE_NOTES.md) · [SHA-256](releases/v1.9.0/SHA256SUMS.txt)
+[یادداشت‌های انتشار](releases/v1.10.0/RELEASE_NOTES.md) · [SHA-256](releases/v1.10.0/SHA256SUMS.txt)
 
 ## امکانات
 
 - ذخیره، جست‌وجو، پوشه‌بندی، برچسب‌گذاری و علاقه‌مندکردن پرامپت‌ها
+- ساخت قالب پرامپت با متغیرهایی مثل `{{subject}}`؛ مقداردهی و پیش‌نمایش هم‌زمان پیش از فرستادن به Flow
 - خروجی و بازیابی JSON با حالت ادغام یا جایگزینی؛ فایل‌های پشتیبان نسخه‌های قبلی هم قابل واردکردن‌اند
 - پیش‌نمایش ترجمهٔ فارسی به انگلیسی؛ در صورت نیاز، متن فقط پس از تأیید کاربر به Google Translate فرستاده می‌شود
 - ابزارهای راست‌چین، پرامپت منفی، مدیریت و پیش‌نمایش تصویر مرجع، اعلان پایان ساخت و تلاش دوبارهٔ اختیاری
@@ -53,6 +54,7 @@ Flow-Pass is a cross-browser companion for Google Flow. It keeps a local prompt 
 ### Features
 
 - Save, search, folder, tag, favorite, edit, and reuse prompts.
+- Build reusable prompt templates with `{{subject}}` placeholders, fill values, and review the rendered preview before inserting it.
 - Export and restore JSON backups with merge or replace; older backup files remain importable.
 - Review Persian-to-English translations before applying them. Text is sent to Google Translate only after explicit consent when local translation is unavailable.
 - Use RTL prompt support, negative prompts, reference-image helpers, completion notifications, and optional retries.

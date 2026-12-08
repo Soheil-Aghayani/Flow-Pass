@@ -11,6 +11,8 @@ const BACKUP_VERSION = 1;
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 const MAX_LIBRARY_BYTES = 4 * 1024 * 1024;
 const MAX_PROMPTS = 5000;
+const MAX_TEMPLATE_VARIABLES = 20;
+const TEMPLATE_VARIABLE_PATTERN = /\{\{\s*([\p{L}\p{N}_-][\p{L}\p{N}_ -]{0,39})\s*\}\}/gu;
 let statusTimer = 0;
 let pendingImport = null;
 
@@ -25,6 +27,37 @@ function showStatus(message, tone = "ok") {
 
 function makeId() {
   return self.crypto?.randomUUID?.() || ("prompt-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+}
+
+function getTemplateVariables(text) {
+  const variables = new Map();
+  for (const match of text.matchAll(new RegExp(TEMPLATE_VARIABLE_PATTERN))) {
+    const label = match[1].trim();
+    const key = label.toLocaleLowerCase();
+    if (!variables.has(key)) variables.set(key, label);
+  }
+  return [...variables].map(([key, label]) => ({ key, label }));
+}
+
+function applyTemplate(text, values) {
+  return text.replace(new RegExp(TEMPLATE_VARIABLE_PATTERN), (token, rawLabel) => {
+    const key = rawLabel.trim().toLocaleLowerCase();
+    if (!values.has(key)) return token;
+    const value = values.get(key);
+    return value.trim() ? value : "⟦" + rawLabel.trim() + "⟧";
+  });
+}
+
+function updateTemplateHint() {
+  const variables = getTemplateVariables($("prompt-text").value);
+  const hint = $("template-hint");
+  hint.dataset.tone = variables.length > MAX_TEMPLATE_VARIABLES ? "error" : "";
+  hint.textContent = variables.length > MAX_TEMPLATE_VARIABLES
+    ? "قالب حداکثر می‌تواند " + MAX_TEMPLATE_VARIABLES.toLocaleString("fa-IR") + " متغیر یکتا داشته باشد."
+    : variables.length
+      ? variables.length.toLocaleString("fa-IR") + " متغیر پیدا شد؛ هنگام افزودن مقدارشان را وارد می‌کنی."
+      : "برای ساخت قالب، متغیرهایی مثل {{subject}} را در متن بگذار.";
+  return variables;
 }
 
 function normalizePrompt(raw) {
@@ -220,6 +253,13 @@ function renderCard(prompt) {
     chip.textContent = tag;
     meta.append(chip);
   });
+  const variableCount = getTemplateVariables(prompt.text).length;
+  if (variableCount) {
+    const badge = document.createElement("span");
+    badge.className = "template-badge";
+    badge.textContent = variableCount.toLocaleString("fa-IR") + " متغیر";
+    meta.append(badge);
+  }
   card.append(meta);
 
   const preview = document.createElement("div");
@@ -276,9 +316,20 @@ function openEditor(prompt = null) {
   $("prompt-folder").value = prompt?.folder || "";
   $("prompt-tags").value = prompt?.tags?.join("، ") || "";
   $("prompt-text").value = prompt?.text || "";
+  updateTemplateHint();
   updateFolderChoices();
   promptDialog.showModal();
   $("prompt-title").focus();
+}
+
+function insertTemplateVariable() {
+  const textarea = $("prompt-text");
+  const focused = document.activeElement === textarea;
+  const start = focused ? textarea.selectionStart : textarea.value.length;
+  const end = focused ? textarea.selectionEnd : start;
+  textarea.setRangeText("{{subject}}", start, end, "end");
+  updateTemplateHint();
+  textarea.focus();
 }
 
 async function deletePrompt(prompt) {
@@ -295,15 +346,93 @@ async function deletePrompt(prompt) {
   }
 }
 
+function fillTemplate(prompt) {
+  const variables = getTemplateVariables(prompt.text);
+  if (!variables.length) return Promise.resolve(prompt.text);
+  if (variables.length > MAX_TEMPLATE_VARIABLES) {
+    showStatus("این قالب بیش از حد متغیر دارد؛ سقف " + MAX_TEMPLATE_VARIABLES.toLocaleString("fa-IR") + " متغیر است.", "error");
+    return Promise.resolve(null);
+  }
+
+  const dialog = $("template-dialog");
+  const form = $("template-form");
+  const fields = $("template-fields");
+  const preview = $("template-preview");
+  const inputs = new Map();
+  const updatePreview = () => {
+    const values = new Map([...inputs].map(([key, input]) => [key, input.value]));
+    preview.textContent = applyTemplate(prompt.text, values);
+  };
+
+  fields.replaceChildren(...variables.map((variable, index) => {
+    const label = document.createElement("label");
+    const caption = document.createElement("span");
+    const input = document.createElement("input");
+    input.id = "template-value-" + index;
+    input.type = "text";
+    input.autocomplete = "off";
+    input.maxLength = 4000;
+    input.required = true;
+    input.placeholder = "مقدار «" + variable.label + "» را بنویس";
+    label.htmlFor = input.id;
+    caption.textContent = variable.label;
+    label.append(caption, input);
+    inputs.set(variable.key, input);
+    input.addEventListener("input", () => {
+      input.setCustomValidity(input.value.trim() ? "" : "این متغیر را کامل کن.");
+      updatePreview();
+    });
+    return label;
+  }));
+  $("template-description").textContent =
+    "برای «" + prompt.title + "» مقدار هر متغیر را وارد کن؛ پیش‌نمایش پایین هم‌زمان به‌روز می‌شود.";
+  updatePreview();
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      form.removeEventListener("submit", onSubmit);
+      dialog.removeEventListener("cancel", onCancel);
+      dialog.removeEventListener("close", onClose);
+      if (dialog.open) dialog.close();
+      resolve(value);
+    };
+    const onSubmit = (event) => {
+      event.preventDefault();
+      for (const input of inputs.values()) {
+        input.setCustomValidity(input.value.trim() ? "" : "این متغیر را کامل کن.");
+      }
+      if (!form.reportValidity()) return;
+      const values = new Map([...inputs].map(([key, input]) => [key, input.value]));
+      finish(applyTemplate(prompt.text, values));
+    };
+    const onCancel = (event) => {
+      event.preventDefault();
+      finish(null);
+    };
+    const onClose = () => finish(null);
+
+    form.addEventListener("submit", onSubmit);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.addEventListener("close", onClose);
+    dialog.showModal();
+    inputs.values().next().value?.focus();
+  });
+}
+
 async function insertPrompt(prompt, mode) {
   const tabId = Number($("target-tab").value);
   if (!tabId) return showStatus("اول یک تب Google Flow باز کن.", "error");
+  const text = await fillTemplate(prompt);
+  if (text == null) return;
   if (mode === "replace" && !confirm("متن فعلی پرامپت با «" + prompt.title + "» جایگزین شود؟")) return;
   try {
     const result = await chrome.tabs.sendMessage(tabId, {
       type: "flowpass-insert-prompt",
       mode,
-      text: prompt.text,
+      text,
     });
     if (!result?.ok) throw new Error("باکس پرامپت در Flow پیدا نشد.");
     showStatus(mode === "replace" ? "پرامپت در Flow جایگزین شد." : "پرامپت به Flow اضافه شد.");
@@ -333,12 +462,19 @@ $("folder-filter").addEventListener("change", render);
 $("favorites-only").addEventListener("change", render);
 $("dialog-close").addEventListener("click", () => promptDialog.close());
 $("dialog-cancel").addEventListener("click", () => promptDialog.close());
+$("prompt-text").addEventListener("input", updateTemplateHint);
+$("insert-template-variable").addEventListener("click", insertTemplateVariable);
+$("template-cancel").addEventListener("click", () => $("template-dialog").close());
 
 promptForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = $("prompt-title").value.trim();
   const text = $("prompt-text").value.trim();
   if (!title || !text) return;
+  if (getTemplateVariables(text).length > MAX_TEMPLATE_VARIABLES) {
+    updateTemplateHint();
+    return;
+  }
   const now = Date.now();
   const tags = $("prompt-tags").value.split(/[,،]/).map((tag) => tag.trim()).filter(Boolean);
   const existing = state.prompts.find((prompt) => prompt.id === state.editingId);

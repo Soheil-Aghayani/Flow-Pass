@@ -91,9 +91,44 @@
         <span>متن پرامپت</span>
         <textarea id="prompt-text" rows="9" maxlength="20000" required placeholder="متن فارسی یا انگلیسی پرامپت…"></textarea>
       </label>
+      <div class="template-tools">
+        <span id="template-hint" class="template-hint" aria-live="polite">برای ساخت قالب، متغیرهایی مثل {{subject}} را در متن بگذار.</span>
+        <button id="insert-template-variable" class="button button-quiet template-button" type="button">افزودن {{subject}}</button>
+      </div>
       <div class="dialog-actions">
         <button id="dialog-cancel" class="button button-quiet" type="button">انصراف</button>
         <button class="button button-primary" type="submit">ذخیره</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="template-dialog" class="dialog template-dialog" aria-labelledby="template-title" aria-describedby="template-description">
+    <form id="template-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">PROMPT TEMPLATE</p>
+          <h2 id="template-title">تکمیل قالب</h2>
+        </div>
+      </div>
+      <p id="template-description" class="template-description"></p>
+      <div id="template-fields" class="template-fields"></div>
+      <div class="template-preview-wrap">
+        <span>پیش‌نمایش پرامپت نهایی</span>
+        <pre id="template-preview" class="template-preview" dir="auto" aria-live="polite"></pre>
+      </div>
+      <div class="dialog-actions">
+        <button id="template-cancel" class="button button-quiet" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+            <path d="M19 5L5 19M19 19L5 5" />
+          </svg>
+          انصراف
+        </button>
+        <button class="button button-primary" type="submit">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+            <path d="M5 13L9 17L19 7" />
+          </svg>
+          استفاده از قالب
+        </button>
       </div>
     </form>
   </dialog>
